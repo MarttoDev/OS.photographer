@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "octavio-skiaffos-web",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "binding": "ASSETS",
+    "directory": ".open-next/assets"
+  },
+  "r2_buckets": [
+    { "binding": "PHOTOS", "bucket_name": "octavio-skiaffos-photos" }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "octavio-skiaffos-db",
+      "database_id": "a59fdbac-be48-45e3-9ca1-07b29877bbfc",
+      "migrations_dir": "migrations"
+    }
+  ]
+}

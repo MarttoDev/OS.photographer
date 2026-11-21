@@ -1,26 +1,69 @@
 @import "tailwindcss";
 
+/* Design tokens: the site is black with white type, as in the original. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #000000;
+  --foreground: #ffffff;
+  --muted: rgb(255 255 255 / 0.5);
+  --hairline: rgb(255 255 255 / 0.1);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-muted: var(--muted);
+  --color-hairline: var(--hairline);
+  --font-sans: var(--font-brand);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background-color: var(--background);
+  scrollbar-gutter: stable;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-brand), sans-serif;
+  overflow-x: hidden;
+}
+
+/* Custom cursor only on fine pointers, so touch devices keep the native behaviour. */
+@media (pointer: fine) {
+  body,
+  a,
+  button {
+    cursor: none;
+  }
+}
+
+@media (pointer: coarse) {
+  .custom-cursor-dot {
+    display: none;
+  }
+}
+
+::selection {
+  background: var(--foreground);
+  color: var(--background);
+}
+
+/* Loader intro (ported from the original index.html keyframes). */
+@keyframes fadeOutLoader {
+  to { opacity: 0; visibility: hidden; }
+}
+
+@keyframes moveText {
+  0% { top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 3rem; }
+  100% { top: 32px; left: 32px; transform: translate(0, 0); font-size: 1.5rem; }
+}
+
+.loader-move {
+  animation: moveText 1.8s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+  will-change: transform, font-size, top, left;
+  backface-visibility: hidden;
+}
+
+.loader-fade {
+  animation: fadeOutLoader 1.5s ease-out forwards;
 }
