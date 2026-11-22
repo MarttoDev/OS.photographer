@@ -1,6 +1,6 @@
 /**
- * Quote request card. Presentational only for now: no submit handler.
- * To connect later, set the Formspree endpoint and wire onSubmit / action.
+ * Quote request form. Presentational only for now: no submit handler yet.
+ * To connect later, set the Formspree endpoint as `action` and enable the button.
  */
 const inputClass =
   "w-full border-b border-white/30 bg-transparent py-2 text-sm text-white placeholder:text-white/40 focus:border-white focus:outline-none";
@@ -8,46 +8,41 @@ const labelClass = "mb-1 block text-[10px] tracking-[0.3em] text-white/60 upperc
 
 export function ContactForm() {
   return (
-    <form
-      aria-label="Solicitar cotización"
-      className="flex flex-col gap-6 border border-white/10 bg-black/80 p-8 backdrop-blur-md"
-    >
-      <p className="text-xs tracking-[0.3em] text-white uppercase">Cotizar una sesión</p>
+    <form className="flex flex-col gap-6 text-left" onSubmit={(e) => e.preventDefault()}>
+      <div>
+        <label htmlFor="cf-name" className={labelClass}>
+          Nombre
+        </label>
+        <input id="cf-name" name="name" type="text" autoComplete="name" required className={inputClass} />
+      </div>
 
-      <label className="block">
-        <span className={labelClass}>Nombre</span>
-        <input name="name" type="text" autoComplete="name" className={inputClass} placeholder="Tu nombre" />
-      </label>
+      <div>
+        <label htmlFor="cf-phone" className={labelClass}>
+          Número
+        </label>
+        <input id="cf-phone" name="phone" type="tel" autoComplete="tel" required className={inputClass} />
+      </div>
 
-      <label className="block">
-        <span className={labelClass}>WhatsApp</span>
-        <input name="whatsapp" type="tel" autoComplete="tel" className={inputClass} placeholder="+56 9 1234 5678" />
-      </label>
+      <div>
+        <label htmlFor="cf-email" className={labelClass}>
+          Correo
+        </label>
+        <input id="cf-email" name="email" type="email" autoComplete="email" required className={inputClass} />
+      </div>
 
-      <label className="block">
-        <span className={labelClass}>Tipo de sesión</span>
-        <select name="session_type" defaultValue="" className={`${inputClass} appearance-none`}>
-          <option value="" disabled className="bg-black">
-            Elige una opción
-          </option>
-          <option value="commissions" className="bg-black">Commissions</option>
-          <option value="fashion" className="bg-black">Fashion</option>
-          <option value="editorial" className="bg-black">Editorial</option>
-          <option value="otro" className="bg-black">Otro</option>
-        </select>
-      </label>
-
-      <label className="block">
-        <span className={labelClass}>Mensaje</span>
-        <textarea name="message" rows={3} className={`${inputClass} resize-none`} placeholder="Fecha, lugar, idea…" />
-      </label>
+      <div>
+        <label htmlFor="cf-project" className={labelClass}>
+          Cuéntame sobre tu proyecto
+        </label>
+        <textarea id="cf-project" name="project" rows={4} required className={`${inputClass} resize-none`} />
+      </div>
 
       <button
-        type="button"
+        type="submit"
         disabled
-        className="mt-2 border border-white bg-white py-3 text-xs tracking-[0.3em] text-black uppercase transition disabled:cursor-not-allowed disabled:opacity-40"
+        className="mt-2 self-start border border-white/30 px-6 py-2 text-[10px] tracking-[0.3em] text-white/50 uppercase disabled:cursor-not-allowed"
       >
-        Enviar solicitud
+        Enviar
       </button>
     </form>
   );

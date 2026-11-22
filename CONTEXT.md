@@ -54,6 +54,40 @@ Cuentas de Cloudflare: la de Octavio. Hay que hacer `npx wrangler login` con esa
 - **Limpieza:** `.r2-staging/` (128 MB, gitignored) puede borrarse; se regenera con `scripts/upload-photos.py`. Los `npm audit` tras instalar OpenNext no se han revisado.
 - **Fase 4 del plan original (opcional):** Tailwind compilado, README (ya hay uno básico), `.gitignore`. Las fotos del original no se descartan; se usan para probar borrar y agregar.
 
+## Retomar aquí (cierre sesión 2026-11-21)
+
+**Git**
+- Repo remoto: https://github.com/MarttoDev/OS.photographer.git. Rama `main` (local renombrada de `master`).
+- Último commit subido: `d86b3a2` (proyecto completo, sin `.dev.log`).
+- Sin commitear desde entonces: rediseño de `/gallery` (`src/app/gallery/page.tsx`, nuevo `src/components/gallery/GalleryList.tsx`) y formulario de contacto (`src/components/forms/ContactForm.tsx`).
+
+**Deploy**
+- Desplegado: versión `b5eda64d-0fd2-4f67-940c-0139a91a09d5` con el rediseño de `/gallery`. Cuenta de Wrangler: `os.fotoadmin@gmail.com` (cuenta de Octavio).
+- No desplegado: el formulario nuevo (Nombre, Número, Correo, "Cuéntame sobre tu proyecto"). Botón sigue deshabilitado hasta conectar Formspree.
+
+**Hecho esta sesión**
+- `/gallery` igualado a `gallery1.html`: sin navbar, link "← Home", sin encabezado "Gallery", hover con desplazamiento, espaciado, atenuación de los demás y foto de fondo por categoría.
+- Formulario de contacto con los 4 campos pedidos.
+- Comparación de estética original vs. proyecto. Diferencias pendientes:
+  - Navbar: el original usa `tracking-[-3px]` en título y links; aquí es `tracking-normal`.
+  - Navbar: el underline de "Contact" aparece en hover aquí; en el original no aparece.
+  - Falta `scroll-smooth` en `<html>` (`src/app/layout.tsx`).
+  - Sección Contact: el original es solo el título como `mailto:` más Instagram y footer. Aquí hay además formulario.
+  - Imagen de fondo de Contact: original `nixi.jpg`, aquí `/images/contact-bg.webp`. Verificar que sea la misma foto.
+  - Cursor: el original transiciona `width`/`height`; aquí solo `opacity`.
+  - Capa de ruido del original (`.noise`, 5%) no está.
+  - Etiqueta: el original dice "Vision" donde aquí sale "Editorial" (título en BD). Decidir cuál.
+
+**Pendiente para mañana**
+1. Probar en navegador el hover de `/gallery` (`http://localhost:8797/gallery`).
+2. Revisar el formulario en navegador y decidir si se despliega.
+3. Decidir cambios de estética de la lista de arriba.
+4. Commit de `gallery` y formulario. Hacer `git push origin main` solo si Martín lo pide.
+
+**Entorno local**
+- `npx wrangler dev --port 8797` quedó corriendo en segundo plano con el build de `cf:build` previo al formulario. Si se reinicia la PC, arrancarlo otra vez.
+- Para ver cambios nuevos: `npm run cf:build`, luego reiniciar `wrangler dev` (matar `workerd.exe` antes).
+
 ## Comandos
 
 Desde `octavio-skiaffos-web`:
@@ -85,7 +119,7 @@ Para apagar el server local: `taskkill /F /IM workerd.exe`.
 - **Git Bash convierte rutas que empiezan con `/`:** para curl usa `MSYS_NO_PATHCONV=1`.
 - **Errores TLS transitorios** en `*.workers.dev` justo después de crear el subdominio: se resolvieron solos en minutos.
 - **Migraciones y seed remotos** ya están aplicados. El seed borra y vuelve a insertar contenido; es idempotente.
-- **Sin git commit.** El repo existe pero no hay commits. Solo commitear si Octavio o Martín lo piden.
+- **Commits solo si Octavio o Martín lo piden.** Remoto: `origin` → https://github.com/MarttoDev/OS.photographer.git (rama `main`).
 - **Nombres de sesiones** salen del slug de la página original (`20s`, `0_02_24`, `jeremmy-button`, etc.). Las sesiones de playground usan `title = slug de la página`, así que los títulos mostrados pueden ser feos; ver si hay que mapear títulos reales.
 
 ## Reglas de trabajo
