@@ -42,10 +42,9 @@ export function Navbar({ visible }: { visible: boolean }) {
       <div className="flex flex-1 justify-end">
         <a
           href="#contacto"
-          className="group pointer-events-auto relative font-sans text-[10px] tracking-normal text-white uppercase transition-all hover:text-gray-400 md:text-xs"
+          className="pointer-events-auto font-sans text-[10px] tracking-normal text-white uppercase transition-all hover:text-gray-400 md:text-xs"
         >
           Contact
-          <span className="absolute bottom-0 left-0 h-px w-0 bg-white transition-all group-hover:w-full" />
         </a>
       </div>
     </nav>

@@ -103,13 +103,22 @@ export function HomeContent({
         <div className="relative z-10 mt-10 flex space-x-16">
           <a
             href="https://www.instagram.com/octavioskiaffos/"
-            className="text-[10px] tracking-[0.3em] text-white uppercase opacity-50 transition hover:text-white"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex items-center gap-3 border border-white px-7 py-3 text-xs font-bold tracking-[0.3em] text-white uppercase transition hover:bg-white hover:text-black"
           >
+            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+              <rect x="3" y="3" width="18" height="18" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" />
+            </svg>
             Instagram
           </a>
         </div>
         <footer className="absolute bottom-12 z-10 w-full border-t border-white/5 pt-8 text-center">
-          <p className="mb-2 text-xs tracking-[0.4em] text-white uppercase opacity-50">Octavio Skiaffos &bull; 2026</p>
+          <p className="mb-2 text-xs tracking-[0.4em] text-white uppercase opacity-50">
+            Octavio Skiaffos &bull; {new Date().getFullYear()}
+          </p>
           <p className="text-xs tracking-[0.4em] text-white uppercase opacity-50">
             Designed by Martin Labra &amp; Octavio Skiaffos
           </p>

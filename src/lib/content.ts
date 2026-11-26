@@ -29,7 +29,7 @@ export type Session = {
   cover_photo_id: string | null;
 };
 
-export type Category = { id: string; slug: string; title: string; layout: string };
+export type Category = { id: string; slug: string; title: string; layout: string; gallery_key: string | null };
 
 export async function getCategory(slug: string): Promise<Category | null> {
   const { env } = await getCloudflareContext({ async: true });
@@ -40,7 +40,12 @@ export async function getCategory(slug: string): Promise<Category | null> {
 
 export async function getCategories(): Promise<Category[]> {
   const { env } = await getCloudflareContext({ async: true });
-  const r = await env.DB.prepare("SELECT id, slug, title, layout FROM categories ORDER BY position").all<Category>();
+  const r = await env.DB.prepare(
+    `SELECT c.id, c.slug, c.title, c.layout, p.storage_key AS gallery_key
+       FROM categories c
+       LEFT JOIN photos p ON p.id = c.gallery_photo_id
+      ORDER BY c.position`,
+  ).all<Category>();
   return r.results;
 }
 
