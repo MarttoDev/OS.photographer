@@ -54,39 +54,43 @@ Cuentas de Cloudflare: la de Octavio. Hay que hacer `npx wrangler login` con esa
 - **Limpieza:** `.r2-staging/` (128 MB, gitignored) puede borrarse; se regenera con `scripts/upload-photos.py`. Los `npm audit` tras instalar OpenNext no se han revisado.
 - **Fase 4 del plan original (opcional):** Tailwind compilado, README (ya hay uno básico), `.gitignore`. Las fotos del original no se descartan; se usan para probar borrar y agregar.
 
-## Retomar aquí (cierre sesión 2026-11-21)
+## Retomar aquí (cierre sesión 2026-11-27)
 
 **Git**
-- Repo remoto: https://github.com/MarttoDev/OS.photographer.git. Rama `main` (local renombrada de `master`).
-- Último commit subido: `d86b3a2` (proyecto completo, sin `.dev.log`).
-- Sin commitear desde entonces: rediseño de `/gallery` (`src/app/gallery/page.tsx`, nuevo `src/components/gallery/GalleryList.tsx`) y formulario de contacto (`src/components/forms/ContactForm.tsx`).
+- Repo: https://github.com/MarttoDev/OS.photographer.git, rama `main`.
+- Último commit subido: `04b79e4` (panel admin, login OTP, gestor de media, formulario de contacto, Instagram).
+- Árbol limpio. `.dev.log` sin trackear (no commitear).
 
 **Deploy**
-- Desplegado: versión `b5eda64d-0fd2-4f67-940c-0139a91a09d5` con el rediseño de `/gallery`. Cuenta de Wrangler: `os.fotoadmin@gmail.com` (cuenta de Octavio).
-- No desplegado: el formulario nuevo (Nombre, Número, Correo, "Cuéntame sobre tu proyecto"). Botón sigue deshabilitado hasta conectar Formspree.
+- Producción: versión `72582ca8-28c8-4c54-b72c-1e9184148f21`, coincide con `04b79e4`.
+- Migración remota `0003_gallery_background.sql` aplicada.
+- Secretos remotos: `AUTH_SECRET`, `AUTH_EMAIL_TO`, `RESEND_API_KEY`. Cuenta Wrangler: `os.fotoadmin@gmail.com` (cuenta de Octavio).
+- Admin remoto: `os.fotoadmin@gmail.com` activo en D1. Login OTP por correo probado en local; el envío remoto depende de la key de Resend ya cargada.
 
-**Hecho esta sesión**
-- `/gallery` igualado a `gallery1.html`: sin navbar, link "← Home", sin encabezado "Gallery", hover con desplazamiento, espaciado, atenuación de los demás y foto de fondo por categoría.
-- Formulario de contacto con los 4 campos pedidos.
-- Comparación de estética original vs. proyecto. Diferencias pendientes:
-  - Navbar: el original usa `tracking-[-3px]` en título y links; aquí es `tracking-normal`.
-  - Navbar: el underline de "Contact" aparece en hover aquí; en el original no aparece.
-  - Falta `scroll-smooth` en `<html>` (`src/app/layout.tsx`).
-  - Sección Contact: el original es solo el título como `mailto:` más Instagram y footer. Aquí hay además formulario.
-  - Imagen de fondo de Contact: original `nixi.jpg`, aquí `/images/contact-bg.webp`. Verificar que sea la misma foto.
-  - Cursor: el original transiciona `width`/`height`; aquí solo `opacity`.
-  - Capa de ruido del original (`.noise`, 5%) no está.
-  - Etiqueta: el original dice "Vision" donde aquí sale "Editorial" (título en BD). Decidir cuál.
+**Admin (`/admin`)**
+- Login OTP (`/admin/login`), sesión 7 días, rate limiting.
+- Panel en lista: categorías con miniatura; tocar la miniatura cambia el fondo de `/gallery` (`gallery_photo_id` en `categories`).
+- `/admin/c/[categoría]`: sesiones en lista + "Nueva sesión".
+- `/admin/s/[sesión]`: título, visible/oculta, subir WebP (conversión en navegador), mover, portada, borrar.
+- Solo WebP: lo confirmó Octavio (sube fotos profesionales ya exportadas).
+- Bypass local: `DEV_AUTH_BYPASS=1` en `.dev.vars` entra sin login solo con `npm run dev`. Nunca en Cloudflare.
 
-**Pendiente para mañana**
-1. Probar en navegador el hover de `/gallery` (`http://localhost:8797/gallery`).
-2. Revisar el formulario en navegador y decidir si se despliega.
-3. Decidir cambios de estética de la lista de arriba.
-4. Commit de `gallery` y formulario. Hacer `git push origin main` solo si Martín lo pide.
+**Formulario de contacto**
+- Nombre máx. 30, proyecto máx. 300 (con contador), correo con formato `x@y.z`, teléfono con país (Chile +56 por defecto) y largo validado.
+- Envío real a Formspree `https://formspree.io/f/xaeokaep`. Al enviar: aviso "Enviado con éxito".
+- No probar con envíos reales sin necesidad: cupo gratis 50/mes.
+
+**Pendiente**
+1. Octavio tiene un repo con los diseños de las páginas. Falta la URL o carpeta local para integrarlos sin perder efectos ni admin.
+2. Diferencias de estética con el original (lista de arriba): navbar tracking, `scroll-smooth`, foto de Contact (`nixi.jpg` vs `contact-bg.webp`), cursor, ruido, etiqueta "Vision" vs "Editorial".
+3. Páginas públicas (commissions, fashion, playground, editorial, álbumes) aún no igualan al original.
+4. Dominio propio: pendiente de decisión (ver Pendientes de Octavio).
 
 **Entorno local**
-- `npx wrangler dev --port 8797` quedó corriendo en segundo plano con el build de `cf:build` previo al formulario. Si se reinicia la PC, arrancarlo otra vez.
-- Para ver cambios nuevos: `npm run cf:build`, luego reiniciar `wrangler dev` (matar `workerd.exe` antes).
+- `npm run dev` (Next, HMR, bindings de Cloudflare vía `initOpenNextCloudflareForDev`). Usar este para desarrollar.
+- Antes de subir: `npm run cf:build`, `npx wrangler deploy`.
+- Si se usa `wrangler dev`: matar `workerd.exe` antes de reiniciarlo.
+- Si una migración toca la BD remota, aplicarla antes del deploy.
 
 ## Comandos
 
